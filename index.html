@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dominó Digital - Currículos Personalizados com IA</title>
+    <meta name="description"
+        content="Gere um currículo otimizado para ATS e fit cultural em minutos. Envie seu PDF e a vaga, receba uma versão personalizada.">
+    <style>
+        :root {
+            --primary: #88C0B8;
+            --secondary: #A6CECB;
+            --bg-light: #D8E6E3;
+            --off-white: #F8F8F8;
+            --text-main: #121212;
+            --text-sec: #3D3D3D;
+            --white: #FFFFFF;
+            --radius: 12px;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            --font-main: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            --btn-hover: #6fa8a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-main);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: opacity 0.2s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Utilities */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--text-main);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--btn-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--text-main);
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-main);
+            color: var(--white);
+        }
+
+        .btn-large {
+            padding: 16px 32px;
+            font-size: 1.1rem;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-primary {
+            color: var(--primary);
+        }
+
+        .mb-1 {
+            margin-bottom: 8px;
+        }
+
+        .mb-2 {
+            margin-bottom: 16px;
+        }
+
+        .mb-3 {
+            margin-bottom: 24px;
+        }
+
+        .mb-4 {
+            margin-bottom: 32px;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 1px 10px rgba(0, 0, 0, 0.05);
+            padding: 16px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--text-main);
+        }
+
+        .logo img {
+            height: 32px;
+            width: auto;
+        }
+
+        .nav-menu {
+            display: none;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 0.95rem;
+            color: var(--text-sec);
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: block;
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        /* Mobile Menu Active State */
+        .nav-menu.active {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* Hero */
+        .hero {
+            padding-top: 140px;
+            padding-bottom: 80px;
+            text-align: center;
+        }
+
+        .limit-banner {
+            display: inline-block;
+            background-color: #fff0e6;
+            border: 1px solid #ffccaeb0;
+            color: #d9534f;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 32px;
+            font-weight: 500;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            color: var(--text-sec);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .hero-bullets {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+            font-size: 0.95rem;
+            color: var(--text-sec);
+        }
+
+        .hero-bullet {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-bullet svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--primary);
+        }
+
+        /* How it works */
+        .how-bg {
+            background-color: var(--white);
+            border-radius: 40px 40px 0 0;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .step-card {
+            background-color: var(--off-white);
+            padding: 32px;
+            border-radius: var(--radius);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .step-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            color: var(--text-main);
+            border-radius: 50%;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .step-title {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        /* Benefits */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .benefit-card {
+            background-color: var(--white);
+            padding: 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .benefit-icon {
+            width: 32px;
+            height: 32px;
+            background-color: var(--bg-light);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        /* Before / After */
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .col-card {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: var(--shadow);
+        }
+
+        .col-card.bad {
+            border-top: 4px solid #e0e0e0;
+        }
+
+        .col-card.good {
+            border-top: 4px solid var(--primary);
+            position: relative;
+        }
+
+        .col-card.good::after {
+            content: "Domino Digital";
+            position: absolute;
+            top: -12px;
+            right: 24px;
+            background-color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .resume-sample {
+            font-family: monospace;
+            font-size: 0.85rem;
+            background-color: var(--off-white);
+            padding: 16px;
+            border-radius: 8px;
+            color: #555;
+            margin-top: 16px;
+        }
+
+        .highlight-good {
+            background-color: #d1e7dd;
+            color: #0f5132;
+            padding: 0 2px;
+        }
+
+        /* Checklist */
+        .checklist-section {
+            background-color: var(--off-white);
+        }
+
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-top: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background-color: var(--white);
+            padding: 16px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+        }
+
+        .check-icon {
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        /* Demo Focus */
+        .demo-focus {
+            background-color: var(--primary);
+            color: var(--text-main);
+            text-align: center;
+            border-radius: 24px;
+            padding: 60px 24px;
+            margin: 40px 20px;
+        }
+
+        .demo-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .demo-limits {
+            background-color: rgba(255, 255, 255, 0.2);
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            font-size: 0.9rem;
+        }
+
+        /* FAQ */
+        .faq-grid {
+            display: grid;
+            gap: 16px;
+            max-width: 800px;
+            margin: 40px auto 0;
+        }
+
+        .faq-item {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            padding: 20px;
+            background: none;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            font-weight: 400;
+        }
+
+        .faq-item.active .faq-question::after {
+            content: '-';
+        }
+
+        .faq-answer {
+            padding: 0 20px 20px;
+            color: var(--text-sec);
+            display: none;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--text-main);
+            color: var(--white);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: inline-block;
+            color: var(--primary);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 32px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .nav-menu {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero-actions {
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            .steps-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .benefits-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .comparison-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <img src="logo.png" alt="Dominó Digital Logo">
+                Dominó Digital
+            </a>
+            <nav class="nav-menu">
+                <a href="#como-funciona" class="nav-link">Como funciona</a>
+                <a href="#beneficios" class="nav-link">Benefícios</a>
+                <a href="#antes-depois" class="nav-link">Exemplos</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+                <a href="https://n8n.srv986223.hstgr.cloud/form/seu_curriculo" class="btn btn-primary">Testar demo</a>
+            </nav>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="section hero">
+        <div class="container">
+            <div class="limit-banner">
+                ⚠️ Demo limitada a 2 PDFs por e-mail + limite diário global (para manter o projeto acessível)
+            </div>
+            <h1>Currículo personalizado por IA para a vaga que você quer</h1>
+            <p>Envie seu PDF + a descrição da vaga. Receba um currículo otimizado (ATS + fit cultural) em minutos.</p>
+
+            <div class="hero-actions">
+                <a href="https://n8n.srv986223.hstgr.cloud/form/seu_curriculo" class="btn btn-primary btn-large">Gerar
+                    meu currículo (Demo)</a>
+                <a href="#antes-depois" class="btn btn-secondary btn-large">Ver exemplo (antes/depois)</a>
+            </div>
+
+            <div class="hero-bullets">
+                <div class="hero-bullet">
+                    <svg viewBox="0 0 20 20">
+                        <path
+                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                            fill="currentColor" />
+                    </svg>
+                    Otimizado para ATS
+                </div>
+                <div class="hero-bullet">
+                    <svg viewBox="0 0 20 20">
+                        <path
+                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                            fill="currentColor" />
+                    </svg>
+                    Fit cultural da vaga
+                </div>
+                <div class="hero-bullet">
+                    <svg viewBox="0 0 20 20">
+                        <path
+                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                            fill="currentColor" />
+                    </svg>
+                    Você revisa antes do PDF
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="como-funciona" class="section how-bg">
+        <div class="container">
+            <h2 class="text-center mb-4">Como funciona</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Envie seus dados</h3>
+                    <p>Suba seu currículo atual em PDF e cole a descrição completa da vaga desejada.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">IA Analisa & Otimiza</h3>
+                    <p>Nossa IA alinha suas experiências com as palavras-chave da vaga (ATS) e o tom da empresa.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Receba no E-mail</h3>
+                    <p>Você recebe o PDF pronto para aplicação em poucos minutos na sua caixa de entrada.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section id="beneficios" class="section">
+        <div class="container">
+            <h2 class="text-center mb-4">Por que usar o Dominó Digital?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎯</div>
+                    <h3>Foco na Vaga</h3>
+                    <p>Alinhamento preciso com o que o recrutador busca.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🤖</div>
+                    <h3>Otimização ATS</h3>
+                    <p>Palavras-chave estratégicas para passar pelos robôs.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">👀</div>
+                    <h3>Escaneabilidade</h3>
+                    <p>Layout limpo que facilita a leitura rápida.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">✍️</div>
+                    <h3>Consistência</h3>
+                    <p>Correção de tom e linguagem profissional.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🛡️</div>
+                    <h3>Revisão Segura</h3>
+                    <p>Você confere os dados antes de gerar o final.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">⚡</div>
+                    <h3>Entrega Rápida</h3>
+                    <p>Não perca tempo formatando. Foque na aplicação.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Before / After -->
+    <section id="antes-depois" class="section how-bg">
+        <div class="container">
+            <h2 class="text-center">A diferença na prática</h2>
+            <p class="text-center text-sec mb-4">Exemplo ilustrativo</p>
+            <div class="comparison-container">
+                <div class="col-card bad">
+                    <h3>❌ Antes (Genérico)</h3>
+                    <div class="resume-sample">
+                        <strong>Resumo:</strong><br>
+                        Sou proativo e busco oportunidades na área de vendas. Tenho experiência com clientes e gosto de
+                        desafios.<br><br>
+                        <strong>Experiência:</strong><br>
+                        - Vendedor na Loja X (2019-2021)<br>
+                        - Atendente na Empresa Y (2021-Atual)
+                    </div>
+                </div>
+                <div class="col-card good">
+                    <h3>✅ Depois (Dominó Digital)</h3>
+                    <div class="resume-sample">
+                        <strong>Resumo Profissional:</strong><br>
+                        Especialista em <span class="highlight-good">Vendas Consultivas</span> com foco em <span
+                            class="highlight-good">Expansão de Receita</span>. Histórico comprovado de superação de
+                        metas em 20% e gestão de carteira de clientes B2B.<br><br>
+                        <strong>Experiência Relevante:</strong><br>
+                        - <strong>Consultor de Vendas Sênior</strong> | Empresa Y<br>
+                        Aumentei a taxa de conversão em 15% utilizando técnicas de <span class="highlight-good">Spin
+                            Selling</span> e CRM Salesforce.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checklist -->
+    <section class="section checklist-section">
+        <div class="container">
+            <h2 class="text-center mb-4">O que você recebe</h2>
+            <div class="checklist-grid">
+                <div class="check-item">
+                    <div class="check-icon">✓</div>
+                    <div>Arquivo PDF pronto para enviar</div>
+                </div>
+                <div class="check-item">
+                    <div class="check-icon">✓</div>
+                    <div>Estrutura amigável para ATS</div>
+                </div>
+                <div class="check-item">
+                    <div class="check-icon">✓</div>
+                    <div>Seção de Competências alinhada à vaga</div>
+                </div>
+                <div class="check-item">
+                    <div class="check-icon">✓</div>
+                    <div>Bullets de experiência com impacto</div>
+                </div>
+                <div class="check-item">
+                    <div class="check-icon">✓</div>
+                    <div>Linguagem profissional e direta</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <div class="container">
+        <div class="demo-focus">
+            <div class="demo-content">
+                <div class="demo-limits">⏳ Pode levar alguns minutos • Max 2 PDFs/email</div>
+                <h2 class="mb-3">Teste agora sem custo</h2>
+                <p class="mb-4">Garanta seu currículo otimizado enquanto a demo está aberta.</p>
+                <a href="https://n8n.srv986223.hstgr.cloud/form/seu_curriculo" class="btn"
+                    style="background-color: var(--text-main); color: var(--white);">Testar agora</a>
+                <p style="margin-top: 16px; font-size: 0.8rem; opacity: 0.8;">Demo sujeita a limite diário global.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy -->
+    <section class="section text-center" style="padding: 40px 0;">
+        <div class="container">
+            <h3 style="font-size: 1.1rem; margin-bottom: 8px;">🔒 Privacidade e Dados</h3>
+            <p style="color: var(--text-sec); max-width: 600px; margin: 0 auto; font-size: 0.9rem;">
+                Usamos os dados enviados apenas para gerar o documento e entregar o PDF.
+                Evite enviar números de documentos (CPF/RG) ou informações sensíveis se não forem estritamente
+                necessárias para o currículo.
+            </p>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section how-bg">
+        <div class="container">
+            <h2 class="text-center mb-4">Perguntas Frequentes</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <button class="faq-question">O Dominó Digital garante contratação?</button>
+                    <div class="faq-answer">Não. Nossa ferramenta otimiza seu currículo para aumentar suas chances de
+                        ser notado por recrutadores e robôs (ATS), mas a contratação depende de diversos fatores além do
+                        currículo.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Posso pedir alterações?</button>
+                    <div class="faq-answer">Sim. Durante o processo, você poderá revisar o conteúdo gerado antes da
+                        criação final do PDF.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Quais formatos de arquivo são aceitos?</button>
+                    <div class="faq-answer">Atualmente aceitamos apenas arquivos em formato PDF para leitura e análise.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Quanto tempo leva para ficar pronto?</button>
+                    <div class="faq-answer">A maioria dos currículos é entregue em poucos minutos. Em momentos de alta
+                        demanda, pode haver uma fila de espera.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Meus dados ficam salvos?</button>
+                    <div class="faq-answer">Os dados são processados para a geração do documento. Mantemos registros
+                        temporários para garantir a entrega e o funcionamento do sistema, seguindo boas práticas de
+                        segurança.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Por que existe um limite de uso?</button>
+                    <div class="faq-answer">Como utilizamos modelos de Inteligência Artificial avançados que possuem
+                        custos por processamento, estabelecemos limites (2 por e-mail e limite global diário) para
+                        manter a demonstração acessível a mais pessoas gratuitamente.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">Dominó Digital</div>
+            <p>Automação e IA aplicada para resultados de carreira.</p>
+            <div class="footer-links">
+                <a href="https://n8n.srv986223.hstgr.cloud/form/seu_curriculo">Testar demo</a>
+                <a href="#">Privacidade</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            <p style="margin-top: 40px; font-size: 0.8rem; color: #888;">&copy; 2024 Dominó Digital. Todos os direitos
+                reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+
+</html>
